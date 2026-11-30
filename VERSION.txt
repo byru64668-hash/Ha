@@ -1,0 +1,15 @@
+SchoolTrack EAPIHS — Version 9
+Updated package: November 30, 2026
+
+Includes:
+- Guest and Admin modes
+- Inventory and configurable app settings
+- Smart item scanner with camera capture, multi-photo upload, manual quantity correction, duplicate warnings, and explicit Admin confirmation
+- Individual borrowing records, due dates, overdue status, and partial/complete return tracking
+- Detailed repair records and completion workflow
+- Structured reports and CSV exports
+- Filterable transaction history
+- JSON backup and restore including new v9 records
+- Offline app-shell caching via service worker
+
+See README.txt for installation steps, limitations, and data handling notes.
