@@ -1,0 +1,18 @@
+{
+  "name": "SchoolTrack EAPIHS Inventory",
+  "short_name": "SchoolTrack",
+  "description": "School inventory with individual borrowing records, partial returns, overdue tracking, repair management, reports, and a photo scanner",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f0e8",
+  "theme_color": "#6b2f22",
+  "icons": [
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
