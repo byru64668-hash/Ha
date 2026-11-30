@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6b2f22"><meta name="description" content="SchoolTrack EAPIHS local school inventory">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-512.png"><link rel="stylesheet" href="style.css">
+<title>SchoolTrack EAPIHS</title>
+</head>
+<body>
+<div id="loadingScreen" class="loadingScreen"><div class="loaderBrand"><img src="icon-512.png" alt=""><strong>SchoolTrack <span>EAPIHS</span></strong></div><div class="loaderWarehouse"><div class="loaderOrbit"></div><div class="loaderBoxes"><i>📦</i><i>🗃️</i><i>📦</i></div></div><strong class="loaderCaption">Loading SchoolTrack EAPIHS…</strong><div class="loaderTrack"><i></i></div><small class="loaderPercent">Preparing inventory · data · ready</small></div>
+<section id="modeGate" class="modeGate">
+  <div class="gateCard">
+    <img src="icon-512.png" alt="SchoolTrack logo" class="gateLogo">
+    <div class="brand gateBrand">SchoolTrack <span class="schoolTag">EAPIHS</span></div>
+    <p class="sub">School Inventory System</p>
+    <h1>Choose your mode</h1>
+    <button id="guestMode" class="modeButton guestButton">👁️ Guest Mode <small>View inventory and availability</small></button>
+    <button id="adminMode" class="modeButton adminButton">🛠️ Admin Mode <small>Manage inventory and scan items</small></button>
+    <p class="warningNote">No account or password is used. Anyone who opens this app can choose Admin Mode. Use it only on a trusted device.</p>
+  </div>
+</section>
+<header>
+  <div class="brandLine"><img src="icon-512.png" alt="" class="smallLogo"><div><div class="brand">SchoolTrack <span class="schoolTag">EAPIHS</span></div><div class="sub">Local School Inventory</div></div></div>
+  <div class="headerTools"><span id="modeLabel" class="modePill">Guest</span><button id="themeBtn" class="iconBtn" type="button" aria-label="Toggle theme">🌙</button><button id="settingsBtn" class="iconBtn" type="button" aria-label="Settings">⚙️</button></div>
+</header>
+<main id="appMain" class="hidden">
+<section id="dashboard" class="page active">
+  <h1>Dashboard</h1>
+  <div class="stats"><div><b id="total">0</b><span>Total</span></div><div><b id="available">0</b><span>Available</span></div><div><b id="borrowed">0</b><span>Borrowed</span></div><div><b id="repair">0</b><span>Repair</span></div><div><b id="missing">0</b><span>Missing</span></div></div>
+  <div class="stockBox"><strong id="stockText">Ready for inventory</strong><span>Counts update when records are saved.</span></div>
+  <div class="quick"><button data-go="requests">📨 Request Item <span id="pendingCount" class="requestCount">0 pending</span></button><button data-go="inventory">📦 Inventory</button><button data-go="borrowing" class="adminOnly">📋 Borrowing Records</button><button data-go="repairs" class="adminOnly">🧰 Repairs</button><button data-go="add" class="adminOnly">➕📷 Add / Scan Item</button><button data-go="reports" class="adminOnly">📝 Reports</button><button data-go="history" class="adminOnly">🕘 History</button></div>
+  <p class="smallNote">Inventory is saved on this device/browser only. It does not automatically sync to other phones.</p>
+</section>
+<section id="requests" class="page"><h1>Borrow & Request Items</h1>
+<div class="panel"><h2>📤 Borrow Item</h2><p class="sub">Submit a borrowing request for an item currently listed in inventory. An administrator must approve it before stock changes.</p><form id="borrowForm"><label>Your Name<input id="borrowerName" required maxlength="80" placeholder="Your name"></label><label>Item<select id="borrowItem" required><option value="">Choose an available item</option></select></label><label>Quantity<input id="borrowQty" type="number" min="1" max="999" value="1" required></label><label>Purpose<textarea id="borrowPurpose" required maxlength="500" placeholder="Why do you need to borrow this item?"></textarea></label><button class="save" type="submit">📤 Submit Borrowing Request</button></form></div>
+<div class="panel"><h2>📨 Request Item</h2><p class="sub">Use this form when the item you need is not listed or you need the school to provide it.</p><form id="requestForm"><label>Your Name<input id="requesterName" required maxlength="80" placeholder="Your name"></label><label>Item Requested<input id="requestItem" required maxlength="100" placeholder="Enter item name"></label><label>Quantity<input id="requestQty" type="number" min="1" max="999" value="1" required></label><label>Purpose<textarea id="requestPurpose" required maxlength="500" placeholder="Why do you need this item?"></textarea></label><button class="save" type="submit">📨 Submit Item Request</button></form></div>
+<h2>Submitted Borrowing & Item Requests</h2><div id="requestsList"></div><p class="smallNote">Requests are stored on this device/browser only. They do not automatically reach an administrator on another phone. Guest/Admin modes on separate devices do not sync.</p></section>
+<section id="borrowing" class="page"><h1>Individual Borrowing Records</h1><p class="sub">Each approved checkout has its own borrower, issue date, due date, and return history. Partial returns are tracked separately.</p><div class="stats miniStats"><div><b id="activeBorrowCount">0</b><span>Active Records</span></div><div><b id="overdueBorrowCount">0</b><span>Overdue</span></div><div><b id="returnedBorrowCount">0</b><span>Completed</span></div></div><input id="borrowRecordSearch" class="search" placeholder="Search borrower, item, or record ID"><div class="pageHead"><h2>All Loan Records</h2><button id="exportBorrowingsBtn" class="secondary" type="button">Export Loan CSV</button></div><div id="borrowRecordsList"></div></section>
+<section id="repairs" class="page"><h1>Repair Management</h1><p class="sub">Track repair reports, quantities, issue details, technician, cost, status, and completion notes.</p><div class="stats miniStats"><div><b id="openRepairCount">0</b><span>Open Repairs</span></div><div><b id="repairUnitCount">0</b><span>Units in Repair</span></div><div><b id="closedRepairCount">0</b><span>Completed</span></div></div><div class="pageHead"><h2>All Repair Records</h2><button id="exportRepairsBtn" class="secondary" type="button">Export Repair CSV</button></div><div id="repairsList"></div></section>
+<section id="settings" class="page"><h1>App Settings</h1><div class="panel"><label>Text Size<select id="textSize"><option value="14px">Small</option><option value="16px">Medium</option><option value="18px">Large</option><option value="20px">Extra Large</option></select></label><label>App Color<select id="appColor"><option value="default">Maroon & Green</option><option value="blue">Blue & White</option><option value="purple">Purple</option><option value="gray">Dark Gray</option></select></label><label>Language<select id="appLanguage"><option value="en">English</option><option value="fil">Filipino</option></select></label><label>Display Mode<select id="displayMode"><option value="system">System Default</option><option value="light">Light Mode</option><option value="dark">Dark Mode</option></select></label><label>Sounds<select id="soundSetting"><option value="on">On</option><option value="off">Off</option></select></label><label>Sound Volume <output id="soundVolumeValue" for="soundVolume">60%</output><input id="soundVolume" type="range" min="0" max="100" step="5" value="60"><span class="volumeScale"><span>Lower</span><span> louder</span></span></label><button id="testSound" class="secondary" type="button">▶ Test Sound</button><button id="saveSettings" class="save" type="button">Save Settings</button></div></section>
+<section id="inventory" class="page">
+  <div class="pageHead"><h1>Inventory</h1><button data-go="add" class="primary adminOnly">＋ Add Item</button></div>
+  <input id="search" class="search" placeholder="🔎 Search item, category, or location">
+  <div id="inventoryList"></div>
+</section>
+<section id="add" class="page">
+  <h1 id="formTitle">Add Inventory Item</h1>
+  <form id="itemForm">
+    <label>Item ID<input id="itemId" required placeholder="Example: FUR-001"></label>
+    <div class="formIntro"><span class="formIcon">＋</span><div><strong>Item details</strong><small>Choose a category to see only its matching school items.</small></div></div>
+    <label>Equipment Category<select id="category" required><option value="">Choose equipment category</option></select></label>
+    <label>Specific Item<select id="specific" required disabled><option value="">Choose a category first</option></select></label>
+    <input id="itemName" type="hidden" required>
+    <label>Quantity<input id="quantity" type="number" min="1" max="10000" value="1" required></label>
+    <label>Condition<select id="condition" required><option>Working</option><option>Needs Repair</option><option>Damaged</option></select></label>
+    <label>Location<select id="location" required><option>ICT Laboratory</option><option>Computer Room</option><option>Faculty Room</option><option>Office</option><option>Library</option><option>Storage Room</option><option>Classroom</option><option>Other</option></select></label>
+    <label>Person Responsible<select id="responsible" required><option>ICT Coordinator</option><option>Property Custodian</option><option>School Administrator</option><option>Teacher</option><option>ICT Staff</option><option>Other</option></select></label>
+    <label>Remarks<textarea id="remarks" placeholder="Optional notes"></textarea></label>
+    <div class="formActions"><button class="save" type="submit">💾 Save Item</button><button class="secondary" type="button" data-go="inventory">Cancel</button></div>
+  </form>
+<div class="combinedScannerDivider"></div><h2 class="subSectionTitle">📷 Smart Item Scanner</h2>
+  <p class="sub">Scan supported school items from a photo. Choose the item type first so the scanner counts only matching objects.</p>
+  <div class="panel scannerPanel">
+    <label>Equipment category<select id="scanCategory"><option value="">Choose category</option></select></label>
+    <label>Specific item to scan<select id="scanItem" disabled><option value="">Choose a category first</option></select></label>
+    <label>Inventory location<select id="scanLocation"><option>ICT Laboratory</option><option>Computer Room</option><option>Faculty Room</option><option>Office</option><option>Library</option><option>Storage Room</option><option>Classroom</option><option>Gymnasium</option><option>Clinic</option><option>Other</option></select></label>
+    <label class="uploadLabel">📷 Take Photo<input id="scanCameraPhoto" type="file" accept="image/*" capture="environment"></label>
+    <label class="uploadLabel">🖼️ Upload Photo(s) from Phone<input id="scanUploadPhotos" type="file" accept="image/*" multiple></label>
+    <input id="scanPhoto" type="file" accept="image/*" hidden aria-hidden="true">
+    <canvas id="scanPreview" class="hidden" aria-hidden="true"></canvas>
+    <div id="scanPreviews" class="scanPreviews" aria-live="polite"></div>
+    <label>Manual quantity correction<input id="scanManualCount" type="number" min="0" max="9999" step="1" value="0"></label>
+    <div id="scanStatus" class="scanStatus">Choose a category and specific item, then take or upload a photo.</div>
+    <div class="scanCount"><span>Estimated / corrected visible count</span><strong id="detectedCount">—</strong></div>
+    <button id="confirmScan" class="save" type="button" disabled>👮 Admin Confirm & Add to Inventory</button>
+    <p class="smallNote">The built-in COCO-SSD model recognizes only certain everyday object classes, such as chairs, laptops, keyboards, mice, monitors/TVs, books, sports balls, rackets, baseball bats, bottles, scissors, backpacks, clocks, cups, bowls and remote controls. It cannot reliably recognize every school supply or tool (for example printers, routers, fans, brooms, hammers or microscopes). Counts are estimates; objects that overlap or are hidden may be missed. Always check the photo and confirm before saving.</p>
+  </div>
+</section>
+<section id="reports" class="page"><h1>Reports & Analytics</h1><div class="stats miniStats"><div><b id="reportInventoryValue">0</b><span>Inventory Units</span></div><div><b id="reportOpenLoans">0</b><span>Open Loans</span></div><div><b id="reportOverdue">0</b><span>Overdue Loans</span></div></div><div class="panel"><h2>Create Report Entry</h2><form id="reportForm"><label>Report Type<select id="reportType"><option>Inventory Issue</option><option>Damage</option><option>Loss / Missing</option><option>Repair Update</option><option>Borrowing Concern</option><option>General</option></select></label><label>Item<select id="reportItem"><option value="">General / No specific item</option></select></label><label>Priority<select id="reportSeverity"><option>Normal</option><option>High</option><option>Urgent</option></select></label><label>Issue / Report<textarea id="reportText" required placeholder="Describe the issue, action taken, and next steps"></textarea></label><button class="save" type="submit">Submit Report</button></form></div><div class="pageHead"><h2>Saved Reports</h2><button id="exportReportsBtn" class="secondary" type="button">Export Reports CSV</button></div><div id="reportsList"></div></section>
+<section id="history" class="page"><h1>Transaction History & Backup</h1><input id="historySearch" class="search" placeholder="Filter transactions by action or mode"><div id="historySummary" class="stockBox"></div><div class="pageHead"><h2>Recent Transactions</h2><button id="exportHistoryBtn" class="secondary" type="button">Export History CSV</button></div><div id="historyList"></div><div class="panel"><button id="backupBtn" type="button">⬇️ Download Backup</button><label class="fileBtn">Restore Backup<input id="restoreFile" type="file" accept="application/json"></label><button id="csvBtn" type="button">📄 Export Inventory CSV</button><button id="clearBtn" class="danger" type="button">Clear All Inventory</button></div></section>
+</main>
+<nav id="bottomNav" class="hidden"><button data-go="dashboard">🏠<span>Home</span></button><button data-go="inventory">📦<span>Inventory</span></button><button data-go="borrowing" class="adminOnly">📋<span>Loans</span></button><button data-go="add" class="adminOnly">➕📷<span>Add / Scan</span></button><button data-go="history" class="adminOnly">🕘<span>History</span></button><button data-go="requests">📨<span>Requests</span></button></nav>
+<audio id="clickAudio" src="click.mp3" preload="auto"></audio>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
+<script src="app.js"></script>
+<script>if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));}</script>
+</body></html>
